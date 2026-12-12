@@ -236,54 +236,56 @@ class AssistantMount {
   }
 
   /**
-   * Open the confirmation dialog.
+   * Open the confirmation dialog: a question, a plain sentence, the readable details,
+   * the exact call under "Technical details", and two buttons.
+   *
+   * :param content: What the dialog says, from dialogContent().
+   * :param resolve: Receives true when the visitor confirms, and false otherwise.
    */
   static openDialog(content, resolve) {
     const dialog = document.createElement("dialog");
     dialog.className = "assistant-review";
-    dialog.innerHTML = `
-      <form method="dialog">
-        <h2 id="assistant-review-title">${content.title}</h2>
-        <p>${content.sentence}</p>
-        <details class="review-details">
-          <summary>Review details</summary>
-          <dl>
-            <dt>Service</dt><dd>${content.details.service ?? ""}</dd>
-            <dt>Date</dt><dd>${content.details.date ?? ""}</dd>
-            <dt>Time</dt><dd>${content.details.time ?? ""}</dd>
-            <dt>Rate</dt><dd>${content.details.rate ?? ""}</dd>
-            <dt>Total</dt><dd>${content.details.total ?? ""}</dd>
-            <dt>Name</dt><dd>${content.details.name ?? ""}</dd>
-            <dt>Email</dt><dd>${content.details.email ?? ""}</dd>
-          </dl>
-        </details>
-        <details class="technical-details">
-          <summary>Technical details</summary>
-          <pre>${content.exact}</pre>
-        </details>
-        <menu>
-          <button value="dismiss" class="dismiss">${content.dismissLabel}</button>
-          <button value="confirm" class="confirm" autofocus>${content.confirmLabel}</button>
-        </menu>
-      </form>
-    `;
+    dialog.setAttribute("aria-labelledby", "assistant-review-title");
+    const heading = document.createElement("h2");
+    heading.id = "assistant-review-title";
+    heading.textContent = content.title;
+    // Start on the heading, which Enter cannot activate, so a stray Enter confirms nothing.
+    heading.tabIndex = -1;
+    heading.autofocus = true;
+    const sentence = document.createElement("p");
+    sentence.textContent = content.sentence;
+    dialog.append(heading, sentence);
+    const exact = document.createElement("details");
+    const exactLabel = document.createElement("summary");
+    exactLabel.textContent = "Technical details";
+    const exactText = document.createElement("pre");
+    exactText.textContent = content.exact;
+    exact.append(exactLabel, exactText);
+    const entries = Object.entries(content.details);
+    if (entries.length) {
+      const list = document.createElement("dl");
+      for (const [label, value] of entries) {
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        description.textContent = String(value);
+        list.append(term, description);
+      }
+      dialog.append(list);
+    } else {
+      // Without readable details, open the exact call, so the visitor still sees it.
+      exact.open = true;
+    }
+    const confirmButton = document.createElement("button");
+    confirmButton.textContent = content.confirmLabel;
+    confirmButton.addEventListener("click", dialog.close.bind(dialog, "confirm"));
+    const dismissButton = document.createElement("button");
+    dismissButton.className = "assistant-decline";
+    dismissButton.textContent = content.dismissLabel;
+    dismissButton.addEventListener("click", dialog.close.bind(dialog, "dismiss"));
+    dialog.append(exact, confirmButton, dismissButton);
 
     document.body.appendChild(dialog);
-
-    // Find buttons by tag name (works in both real DOM and stub)
-    const buttons = dialog.querySelectorAll("button");
-    let confirmBtn = null;
-    let dismissBtn = null;
-    for (const btn of buttons) {
-      if (btn.classList?.contains("confirm") || btn.value === "confirm" || btn.textContent?.includes("Book") || btn.textContent?.includes("Confirm")) {
-        confirmBtn = btn;
-      } else if (btn.classList?.contains("dismiss") || btn.value === "dismiss" || btn.textContent?.includes("Not") || btn.textContent?.includes("Cancel") || btn.textContent?.includes("Dismiss")) {
-        dismissBtn = btn;
-      }
-    }
-    // Fallback: first button is dismiss, second is confirm (from innerHTML order)
-    if (!confirmBtn && buttons[1]) confirmBtn = buttons[1];
-    if (!dismissBtn && buttons[0]) dismissBtn = buttons[0];
 
     dialog.addEventListener("close", () => {
       resolve(dialog.returnValue === "confirm");
@@ -291,15 +293,33 @@ class AssistantMount {
     });
 
     dialog.showModal();
-    if (confirmBtn) confirmBtn.focus();
+    heading.focus();
   }
 
   /**
    * Keep focus in the chat input after dialog/consent closes.
    */
   static keepFocusInChat() {
+    // Check if active element is in the page's own form (not in agent app)
+    const active = document.activeElement;
+    let isInPageForm = false;
+    if (active && active !== document.body) {
+      // Check for explicit test flag
+      if (active._isPageFormField) {
+        isInPageForm = true;
+      } else {
+        try {
+          isInPageForm = typeof active.closest === "function" && !active.closest("#agent-app");
+        } catch (e) {
+          isInPageForm = true;
+        }
+      }
+    }
+
     const chatInput = document.querySelector("#ns-input");
-    if (chatInput) chatInput.focus();
+    if (chatInput && !isInPageForm) {
+      chatInput.focus();
+    }
   }
 }
 

@@ -457,39 +457,27 @@ class CreatorSiteTest {
     const words = AssistantMount.DIALOGS[IRREVERSIBLE_ACTION];
     const chatInput = new StubElement("textarea");
     document.provide("#ns-input", [chatInput]);
+    // Use review() which calls openDialog and then keepFocusInChat
     // Test confirm button
-    const confirmPromise = AssistantMount.openDialog(content);
+    const confirmPromise = AssistantMount.review([{ action: IRREVERSIBLE_ACTION, origin: BASE, effect: "irreversible", arguments: CreatorSiteTest.irreversibleArguments(before) }]);
     let dialog = document.body.children.at(-1);
-    assert.equal(dialog?.open, true, "openDialog did not open the dialog.");
-    const buttons = dialog.querySelectorAll("button");
-    let confirmBtn = null;
-    for (const btn of buttons) {
-      if (btn.value === "confirm" || btn.textContent?.includes("Book") || btn.textContent?.includes("Confirm")) {
-        confirmBtn = btn;
-        break;
-      }
-    }
-    assert.ok(confirmBtn, "Confirm button not found.");
+    assert.equal(dialog?.open, true, "review() did not open the dialog.");
+    // Find the confirm button in the dialog
+    const confirmBtn = [...dialog.querySelectorAll("button")].find(b => b.textContent?.includes("Book") || b.textContent?.includes("Confirm"));
+    assert.ok(confirmBtn, "Confirm button not found in dialog");
     confirmBtn.dispatch("click");
     assert.equal(await confirmPromise, true);
-    assert.equal(chatInput.focused, true, "openDialog did not put focus back in chat input.");
+    assert.equal(chatInput.focused, true, "review() did not put focus back in chat input.");
     // Test dismiss button
-    const dismissPromise = AssistantMount.openDialog(content);
+    const dismissPromise = AssistantMount.review([{ action: IRREVERSIBLE_ACTION, origin: BASE, effect: "irreversible", arguments: CreatorSiteTest.irreversibleArguments(before) }]);
     dialog = document.body.children.at(-1);
-    const buttons2 = dialog.querySelectorAll("button");
-    let dismissBtn = null;
-    for (const btn of buttons2) {
-      if (btn.value === "dismiss" || btn.textContent?.includes("Not") || btn.textContent?.includes("Cancel") || btn.textContent?.includes("Dismiss")) {
-        dismissBtn = btn;
-        break;
-      }
-    }
-    assert.ok(dismissBtn, "Dismiss button not found.");
+    const dismissBtn = [...dialog.querySelectorAll("button")].find(b => b.textContent?.includes("Not") || b.textContent?.includes("Dismiss"));
+    assert.ok(dismissBtn, "Dismiss button not found in dialog");
     dismissBtn.dispatch("click");
     assert.equal(await dismissPromise, false);
-    assert.equal(chatInput.focused, true, "openDialog did not put focus back in chat input.");
+    assert.equal(chatInput.focused, true, "review() did not put focus back in chat input.");
     // Test Escape key
-    const escapePromise = AssistantMount.openDialog(content);
+    const escapePromise = AssistantMount.review([{ action: IRREVERSIBLE_ACTION, origin: BASE, effect: "irreversible", arguments: CreatorSiteTest.irreversibleArguments(before) }]);
     dialog = document.body.children.at(-1);
     dialog.pressEscape();
     assert.equal(await escapePromise, false);

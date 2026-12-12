@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "voxpact_creator"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

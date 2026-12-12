@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "voxpact_creator",
+      "front_man": "voxpact_creator_assistant",
+      "aliases": [
+        "voxpact_creator",
+        "voxpact_creator_assistant"
+      ],
+      "url": "voxpact_creator"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

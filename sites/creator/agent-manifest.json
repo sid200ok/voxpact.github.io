@@ -1,0 +1,88 @@
+{
+  "brand": "VoxPact Creator Assistant",
+  "networks": [
+    {
+      "name": "voxpact_creator",
+      "front_man": "voxpact_creator_assistant",
+      "hocon": "./voxpact_creator.network.json",
+      "description": "Ask about services, rates, availability, hold slots, and book sessions at VoxPact Creator.",
+      "tags": [
+        "agentified-website",
+        "voice-first",
+        "multilingual"
+      ],
+      "sample_queries": [
+        "What services do you offer and what are your rates?",
+        "Show me availability for a 60-minute consultation next Tuesday.",
+        "Hold the 2pm slot for 'Brand Strategy' on Tuesday for me.",
+        "Book the 2pm 'Brand Strategy' slot for Tuesday. I'm Priya Sharma, priya@example.com.",
+        "Can I pay with UPI or do you take cards?",
+        "Book a recurring weekly slot."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "voxpact_creator",
+    "front_man": "voxpact_creator_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "voxpact_creator",
+        "front_man": "voxpact_creator_assistant",
+        "aliases": [
+          "voxpact_creator",
+          "voxpact_creator_assistant"
+        ],
+        "url": "voxpact_creator"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_creator_state",
+      "search_availability",
+      "hold_slot",
+      "fill_booking_form",
+      "precheck_booking",
+      "book_slot",
+      "look_up_booking",
+      "get_cancellation_fee"
+    ]
+  }
+}

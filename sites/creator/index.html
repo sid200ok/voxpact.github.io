@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxPact Creator — Voice-First Portfolio & Booking</title>
+  <meta name="description" content="Voice-first creator portfolio with booking. Services: brand strategy, content audit, voice coaching, campaign review, quick consult.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo" aria-label="VoxPact Creator Home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2C8.3 2 2 8.3 2 16s6.3 14 14 14 14-6.3 14-14S23.7 2 16 2zm0 26C10.5 28 6 23.5 6 16S10.5 4 16 4s14 4.5 14 10-4.5 14-14 14zm4.5-16.5c0 .83-.67 1.5-1.5 1.5H13v4.5c0 .83-.67 1.5-1.5 1.5S10 19.83 10 19v-7c0-.83.67-1.5 1.5-1.5h6.5c.83 0 1.5.67 1.5 1.5v4.5h4.5c.83 0 1.5.67 1.5 1.5z"/></svg>
+          <span class="logo-text">VoxPact Creator</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#booking" class="nav-link">Book</a>
+          <a href="#assistant" class="nav-link">Ask</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="hero-title">Voice-First Creative Services</h1>
+        <p class="hero-subtitle">Book sessions by voice or text. Hindi & English supported.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">View Services</a>
+          <a href="#booking" class="btn btn-secondary">Book a Session</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title" class="section-title">Services & Rates</h2>
+        <div class="services-grid" id="services-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <h2 id="booking-title" class="section-title">Book a Session</h2>
+
+        <div class="booking-layout">
+          <!-- Availability Search -->
+          <div class="booking-panel" id="availability-panel">
+            <h3>Check Availability</h3>
+            <form id="availability-form" class="form" novalidate>
+              <div class="form-group">
+                <label for="avail-date">Date</label>
+                <input type="date" id="avail-date" name="date" required min="">
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="avail-service">Service (optional)</label>
+                <select id="avail-service" name="serviceId">
+                  <option value="">All services</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Search</button>
+            </form>
+
+            <div id="availability-results" class="availability-results" aria-live="polite" hidden>
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Booking Form / Held Slot -->
+          <div class="booking-panel" id="booking-form-panel">
+            <h3 id="booking-panel-title">Your Booking</h3>
+
+            <!-- Held Slot Display -->
+            <div id="held-slot-display" class="held-slot" hidden>
+              <h4>Held Slot</h4>
+              <dl class="slot-details">
+                <dt>Service</dt><dd id="held-service"></dd>
+                <dt>Date</dt><dd id="held-date"></dd>
+                <dt>Time</dt><dd id="held-time"></dd>
+                <dt>Rate</dt><dd id="held-rate"></dd>
+              </dl>
+              <div class="held-actions">
+                <button type="button" id="btn-fill-form" class="btn btn-primary">Fill Booking Form</button>
+                <button type="button" id="btn-release-slot" class="btn btn-secondary">Release</button>
+              </div>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="booking-form" class="form" hidden novalidate>
+              <input type="hidden" name="serviceId" id="booking-serviceId">
+              <input type="hidden" name="date" id="booking-date">
+              <input type="hidden" name="startTime" id="booking-startTime">
+
+              <div class="form-group">
+                <label for="booking-name">Full Name *</label>
+                <input type="text" id="booking-name" name="name" required minlength="2" maxlength="100" autocomplete="name">
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="booking-email">Email *</label>
+                <input type="email" id="booking-email" name="email" required maxlength="200" autocomplete="email">
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="booking-phone">Phone</label>
+                <input type="tel" id="booking-phone" name="phone" maxlength="30" autocomplete="tel">
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="booking-notes">Notes</label>
+                <textarea id="booking-notes" name="notes" maxlength="1000" rows="3"></textarea>
+              </div>
+
+              <div class="booking-summary" id="booking-summary" hidden>
+                <h4>Summary</h4>
+                <dl>
+                  <dt>Service</dt><dd id="summary-service"></dd>
+                  <dt>Date</dt><dd id="summary-date"></dd>
+                  <dt>Time</dt><dd id="summary-time"></dd>
+                  <dt>Total</dt><dd id="summary-total"></dd>
+                </dl>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="btn-book">Book This Slot</button>
+                <button type="button" class="btn btn-secondary btn-block" id="btn-clear-form">Clear Form</button>
+              </div>
+            </form>
+
+            <!-- No held slot state -->
+            <div id="no-held-slot" class="empty-state">
+              <p>Search for availability and hold a slot to book.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest Booking -->
+        <div class="booking-panel" id="latest-booking-panel">
+          <h3>Latest Booking</h3>
+          <div id="latest-booking" class="latest-booking" hidden>
+            <dl class="booking-details">
+              <dt>Confirmation</dt><dd id="lb-code"></dd>
+              <dt>Service</dt><dd id="lb-service"></dd>
+              <dt>Date & Time</dt><dd id="lb-datetime"></dd>
+              <dt>Name</dt><dd id="lb-name"></dd>
+              <dt>Email</dt><dd id="lb-email"></dd>
+              <dt>Status</dt><dd id="lb-status"></dd>
+            </dl>
+            <button type="button" id="btn-cancel-booking" class="btn btn-danger">Cancel Booking</button>
+          </div>
+          <div id="no-booking" class="empty-state">
+            <p>No booking in this session.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies -->
+    <section id="policies" class="policies" aria-labelledby="policies-title">
+      <div class="container">
+        <h2 id="policies-title" class="section-title">Policies</h2>
+        <div class="policies-grid">
+          <article class="policy-card">
+            <h3>Payment</h3>
+            <p>Collected at the session (cash, UPI, card). No online payment.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Cancellation</h3>
+            <p>Free up to 2 hours before. Within 2 hours: 50% fee.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Changes</h3>
+            <p>Allowed up to 1 hour before (subject to availability).</p>
+          </article>
+          <article class="policy-card">
+            <h3>Demo Note</h3>
+            <p>This is a demo. No real bookings or payments processed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Assistant Section (mounted by site.js) -->
+  <section id="assistant" class="assistant-section" aria-labelledby="assistant-heading">
+    <div class="container">
+      <h2 id="assistant-heading">Ask VoxPact Creator</h2>
+      <div id="agent-app" data-ns-slot="assistant">
+        <div data-ns-slot="header" class="ns-header"></div>
+        <div data-ns-slot="chat" class="ns-chat"></div>
+        <div data-ns-slot="agents" class="ns-agents"></div>
+        <div data-ns-slot="settings" class="ns-settings"></div>
+      </div>
+      <p id="assistant-status" class="assistant-status" hidden>Assistant loading…</p>
+      <p class="privacy-note">Messages and page data go to your chosen LLM provider. Speech recognition uses the browser vendor's speech service.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 VoxPact Creator. <a href="#policies">Policies</a> · <a href="mailto:book@voxpact.example">Contact</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site-actions.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

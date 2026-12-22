@@ -26,9 +26,7 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [
-    "https://sid200ok.github.io"
-  ],
+  "allowed_peers": [],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],

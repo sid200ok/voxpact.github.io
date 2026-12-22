@@ -6,7 +6,7 @@ import { boot } from "./runtime/index.js";
 import { App } from "./js/app.js";
 
 // Base origin for test environment
-const BASE = "http://127.0.0.1:8080";
+const BASE = globalThis.location?.origin ?? "http://127.0.0.1";
 
 /**
  * Dialog content for irreversible actions.

@@ -18,15 +18,12 @@ const NETWORK_NAME = "voxpact_creator";
 const READ_ACTION = "get_creator_state";
 const WRITE_ACTION = "hold_slot";
 const IRREVERSIBLE_ACTION = "book_slot";
-const BASE = "http://127.0.0.1:8080";
+const BASE = "http://127.0.0.1";
 const CALL_BUDGET = 16000;
-
-// Set fixed date for tests (before page loads)
-const TEST_TODAY = "2026-12-15"; // A Monday
-globalThis.__VOXPACT_TEST_TODAY__ = TEST_TODAY;
 
 // Page scripts touch the DOM when they load, so give them a stand-in first.
 globalThis.document = StubDocument.fromHtml(await readFile(new URL("../index.html", import.meta.url), "utf8"), `${BASE}/`);
+globalThis.location = new URL(`${BASE}/`);
 globalThis.Option = StubOption;
 globalThis.__VOXPACT_TEST__ = true;
 const { registerActions } = await import("../site-actions.js");
@@ -130,23 +127,35 @@ class CreatorSiteTest {
 
   static outsideChat(selector) { return null; }
 
+  /**
+   * Find the next day (within 14 days) that has a genuinely available slot,
+   * using the page's own availability search. Date-independent: these tests
+   * pass on any calendar day, including weekends and holidays.
+   */
+  static async findBookableSlot(serviceId = "quick-consult") {
+    for (let offset = 1; offset <= 14; offset += 1) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const avail = await App.page.searchAvailability({ date, serviceId });
+      const slots = avail && avail.ok && avail.results && avail.results[0] ? avail.results[0].slots : [];
+      const slot = slots.find((s) => s.available);
+      if (slot) return { date, slot };
+    }
+    throw new Error("No available slot found in the next 14 days");
+  }
+
   static async arrangeIrreversibleState(registry) {
     // For booking, we need a held slot first
     const state = await CreatorSiteTest.readState(registry);
-    // Find an available slot for tomorrow
-    const tomorrow = "2026-12-16";
-    const avail = await App.page.searchAvailability({ date: tomorrow, serviceId: "quick-consult" });
-    if (!avail.ok || !avail.results[0].slots.some(s => s.available)) {
-      throw new Error("No available slot for test arrangement");
-    }
-    const slot = avail.results[0].slots.find(s => s.available);
-    // Store the slot time for use in irreversibleArguments
+    const { date, slot } = await CreatorSiteTest.findBookableSlot();
+    // Store the slot for use in irreversibleArguments
     CreatorSiteTest._testSlotTime = slot.start;
-    CreatorSiteTest._testSlotDate = tomorrow;
+    CreatorSiteTest._testSlotDate = date;
     // Hold the slot
     const holdResult = await App.page.holdSlot({
       serviceId: "quick-consult",
-      date: tomorrow,
+      date,
       startTime: slot.start,
       expectedVersion: state.version,
     });
@@ -155,7 +164,7 @@ class CreatorSiteTest {
     // Fill booking form with dummy data
     const formResult = await App.page.fillBookingForm({
       serviceId: "quick-consult",
-      date: tomorrow,
+      date,
       startTime: slot.start,
       name: "Test Visitor",
       email: "test@example.com",
@@ -166,9 +175,11 @@ class CreatorSiteTest {
   }
 
   static irreversibleArguments(state) {
-    // For book_slot, we need valid args matching the held slot from arrangeIrreversibleState
-    const slotTime = CreatorSiteTest._testSlotTime || "14:00";
-    const slotDate = CreatorSiteTest._testSlotDate || "2026-12-16";
+    const slotTime = CreatorSiteTest._testSlotTime;
+    const slotDate = CreatorSiteTest._testSlotDate;
+    if (!slotTime || !slotDate) {
+      throw new Error("arrangeIrreversibleState must run before irreversibleArguments");
+    }
     return {
       serviceId: "quick-consult",
       date: slotDate,
@@ -184,8 +195,8 @@ class CreatorSiteTest {
   static refusedCalls(state) {
     // These args pass schema validation but fail business logic checks in precheckBooking
     const baseArgs = CreatorSiteTest.irreversibleArguments(state);
-    const heldSlotTime = CreatorSiteTest._testSlotTime || "14:00";
-    const differentTime = heldSlotTime === "14:00" ? "10:00" : "14:00";
+    const heldSlotTime = CreatorSiteTest._testSlotTime;
+    const differentTime = heldSlotTime === "10:00" ? "11:00" : "10:00";
     return [
       {
         ...baseArgs,
@@ -201,8 +212,8 @@ class CreatorSiteTest {
       },
       {
         serviceId: "quick-consult",
-        date: "2026-12-16",
-        startTime: "10:00", // different time, no held slot
+        date: CreatorSiteTest._testSlotDate,
+        startTime: differentTime, // different time, no held slot
         expectedVersion: state.version,
         name: "Test Visitor",
         email: "test@example.com",
@@ -349,13 +360,11 @@ class CreatorSiteTest {
     const before = await CreatorSiteTest.readState(registry);
     CreatorSiteTest.clearFocus();
 
-    // Hold a slot
-    const tomorrow = "2026-12-16";
-    const avail = await App.page.searchAvailability({ date: tomorrow, serviceId: "quick-consult" });
-    const slot = avail.results[0].slots.find(s => s.available);
+    // Hold a slot on the next bookable day
+    const { date, slot } = await CreatorSiteTest.findBookableSlot();
     const receipt = await dispatchToolCall(ctx, entry, {
       serviceId: "quick-consult",
-      date: tomorrow,
+      date,
       startTime: slot.start,
       expectedVersion: before.version,
     }, null, []);
@@ -370,7 +379,7 @@ class CreatorSiteTest {
     // Refuse unknown service
     await assert.rejects(dispatchToolCall(ctx, entry, {
       serviceId: "no-such-service",
-      date: tomorrow,
+      date,
       startTime: "10:00",
       expectedVersion: after.version,
     }, null, []), /Invalid arguments/);
@@ -546,7 +555,7 @@ class CreatorSiteTest {
         action: CreatorSiteTest.ref(registry, WRITE_ACTION),
         arguments: {
           serviceId: "quick-consult",
-          date: "2026-12-16",
+          date: CreatorSiteTest._testSlotDate,
           startTime: "10:00",
           expectedVersion: before.version,
         },

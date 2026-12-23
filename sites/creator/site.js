@@ -332,3 +332,74 @@ if (document.readyState === "loading") {
 
 // Export for testing
 export { GREETING, DIALOGS, AssistantMount };
+// --- Voice control strip (top-level; outside AssistantMount) ---
+import { createVoiceKit } from "./voice/index.js";
+
+const voiceKit = createVoiceKit();
+
+function buildVoiceStrip() {
+  if (document.getElementById("voice-strip")) return;
+  const host = document.querySelector(".hero .container") || document.body;
+  if (!host || typeof document.createElement !== "function") return;
+  const strip = document.createElement("div");
+  strip.id = "voice-strip";
+  strip.className = "voice-strip";
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "Voice control");
+  const mic = document.createElement("button");
+  mic.id = "voice-mic"; mic.type = "button"; mic.className = "voice-mic-btn";
+  mic.setAttribute("aria-pressed", "false"); mic.setAttribute("aria-label", "Start voice input");
+  mic.textContent = "🎤 Speak";
+  const lang = document.createElement("select");
+  lang.id = "voice-lang"; lang.className = "voice-lang-select"; lang.setAttribute("aria-label", "Voice language");
+  for (const [val, label] of [["en-IN", "English"], ["hi-IN", "हिन्दी"]]) {
+    const opt = document.createElement("option"); opt.value = val; opt.textContent = label; lang.appendChild(opt);
+  }
+  const status = document.createElement("span");
+  status.id = "voice-status"; status.className = "voice-status";
+  status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  strip.append(mic, lang, status);
+  host.appendChild(strip);
+}
+
+function focusedTextInput() {
+  const el = document.activeElement;
+  if (!el) return null;
+  if (el.tagName === "TEXTAREA") return el;
+  if (el.tagName === "INPUT") {
+    const t = String(el.type || "text").toLowerCase();
+    if (["text", "search", "email", "tel", "url", "number"].includes(t)) return el;
+  }
+  return null;
+}
+
+function initVoiceStrip() {
+  try {
+    if (typeof document === "undefined" || !document.body || typeof document.createElement !== "function") return;
+    buildVoiceStrip();
+    const mic = document.getElementById("voice-mic");
+    const lang = document.getElementById("voice-lang");
+    const status = document.getElementById("voice-status");
+    if (!mic || !lang || !status || typeof mic.addEventListener !== "function") return;
+    const setStatus = (m) => { status.textContent = m; try { voiceKit.announce(m); } catch {} };
+    if (!voiceKit.hasSTT) { mic.disabled = true; setStatus("Voice input unavailable here — typing works."); }
+    mic.addEventListener("click", () => {
+      if (voiceKit.isListening()) { voiceKit.stopListening(); mic.setAttribute("aria-pressed", "false"); setStatus("Stopped."); return; }
+      const target = focusedTextInput() || document.querySelector("#ns-input") || document.querySelector("#booking-name");
+      const started = voiceKit.startListening({
+        lang: lang.value,
+        onResult: (transcript, isFinal) => { if (target) voiceKit.bindInput(target, transcript); setStatus(isFinal ? "Heard: " + transcript : "Listening…"); },
+        onError: (err) => { mic.setAttribute("aria-pressed", "false"); setStatus("Voice error: " + err.message + " You can type instead."); },
+        onEnd: () => { mic.setAttribute("aria-pressed", "false"); },
+      });
+      if (started) { mic.setAttribute("aria-pressed", "true"); setStatus("Listening…"); }
+    });
+    lang.addEventListener("change", () => setStatus("Language: " + lang.value));
+  } catch { /* voice is optional; the page works without it */ }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initVoiceStrip);
+} else {
+  initVoiceStrip();
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoxVow Developer Console</title>
+<link rel="stylesheet" href="dev.css">
+</head>
+<body>
+<div id="demo-banner" role="alert">Demo only - not real security. Client-side gate on static hosting.</div>
+
+<section id="login" class="card">
+  <h2>Developer sign-in (demo)</h2>
+  <form id="login-form">
+    <label>Username <input id="login-user" autocomplete="username" value="admin"></label>
+    <label>Password <input id="login-pass" type="password" autocomplete="current-password"></label>
+    <button type="submit">Sign in</button>
+    <span id="login-error" class="error" aria-live="polite"></span>
+  </form>
+</section>
+
+<section id="change" class="card" hidden>
+  <h2>Set a new demo password</h2>
+  <form id="change-form">
+    <label>Current password <input id="cur-pass" type="password"></label>
+    <label>New password (min 8) <input id="new-pass" type="password"></label>
+    <label>Confirm new password <input id="confirm-pass" type="password"></label>
+    <button type="submit">Save password</button>
+    <span id="change-error" class="error" aria-live="polite"></span>
+  </form>
+</section>
+
+<div id="console" hidden>
+  <div class="container">
+    <nav class="sidebar">
+      <button class="tab active" data-tab="agent-network">Agent Network</button>
+      <button class="tab" data-tab="actions">Actions</button>
+      <button class="tab" data-tab="logs">Logs</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+    <main>
+      <section class="content" id="agent-network"><h2>Agent Network</h2><pre id="manifest-json"></pre><pre id="network-json"></pre></section>
+      <section class="content" id="actions" hidden><h2>Actions</h2><ul id="actions-list"></ul></section>
+      <section class="content" id="logs" hidden><h2>Logs</h2><div id="log-ring-buffer" class="ring-buffer"></div></section>
+      <section class="content" id="settings" hidden>
+        <h2>Settings</h2>
+        <button id="change-pw-open" type="button">Change demo password</button>
+        <label>Language <select id="language-select"><option value="en">English</option><option value="hi">Hindi</option></select></label>
+        <p><a href="../#assistant">Open assistant / BYOK settings</a></p>
+      </section>
+    </main>
+  </div>
+</div>
+<script type="module" src="dev.js"></script>
+</body>
+</html>

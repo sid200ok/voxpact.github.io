@@ -22,10 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble creator (root) and brand (/brand)
+      - name: Assemble creator (root), dev (/dev), brand (/brand)
         run: |
           mkdir -p dist
           cp -R sites/creator/. dist/
+          if [ -f sites/dev/index.html ]; then
+            mkdir -p dist/dev
+            cp -R sites/dev/. dist/dev/
+          fi
           if [ -f sites/brand/index.html ]; then
             mkdir -p dist/brand
             cp -R sites/brand/. dist/brand/

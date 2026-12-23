@@ -1,4 +1,4 @@
-name: Deploy creator site to Pages
+name: Deploy site to Pages
 
 on:
   push:
@@ -22,9 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Assemble creator (root) and brand (/brand)
+        run: |
+          mkdir -p dist
+          cp -R sites/creator/. dist/
+          if [ -f sites/brand/index.html ]; then
+            mkdir -p dist/brand
+            cp -R sites/brand/. dist/brand/
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: sites/creator
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

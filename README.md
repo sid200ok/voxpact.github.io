@@ -50,12 +50,13 @@ voxvow enable     # auto-run on WSL shell startup
 voxvow disable    # remove the autostart hook
 ```
 
-The creator site is opened as `127.0.0.1` and the brand site as `localhost`: browser
-cookies ignore ports, so different hostnames keep the two sites' keys separate.
-Committed sources carry production origins; `voxvow start` serves local copies with
-the dynamic local origins rewritten and networks rebuilt (state lives in gitignored `.dev/`).
+For local cross-origin checks the creator is opened as `127.0.0.1` and the brand as
+`localhost` (two distinct origins; browser cookies ignore ports, so the hostnames keep
+the two sites' keys separate). Committed sources carry production origins; `voxvow start`
+serves local copies with the dynamic local origins rewritten and networks rebuilt
+(state lives in gitignored `.dev/`).
 
-Build and test a site network directly:
+Build and test directly:
 
 ```bash
 node vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs \
@@ -68,15 +69,19 @@ Use an API key with a low spending limit for local demos.
 
 ## Hosting
 
-Two static sites on two distinct origins (required for cross-origin agent loading):
+One repo, one public origin: `voxvow/voxvow.github.io` → `https://voxvow.github.io/`.
 
 - Creator: `https://voxvow.github.io/`
-- Brand: `https://voxvow-brand.github.io/`
+- Brand: `https://voxvow.github.io/brand/`
 
-GitHub Pages serves all public content with `Access-Control-Allow-Origin: *`, which is
-exactly what the spec's public agent artifacts need. Custom response headers are not
-available there, so this project uses no coded-tool bundles and applies page-level CSP
-via meta tags where feasible.
+Both are served from the same GitHub Pages origin (creator at the root, brand under
+`/brand/`). GitHub Pages serves all public content with `Access-Control-Allow-Origin: *`,
+which the spec's public agent artifacts need. Per spec §3.4, conformance does not require
+a cross-origin deployment, so co-bundled same-origin networks are valid. The cross-origin
+interoperability check (spec §6) is demonstrated locally via the dev CLI, which serves the
+creator on `127.0.0.1` and the brand on `localhost`. Custom response headers are not
+available on GitHub Pages, so this project uses no coded-tool bundles and applies
+page-level CSP via meta tags where feasible.
 
 ## Browser support & privacy
 
@@ -89,10 +94,10 @@ via meta tags where feasible.
 
 1. Creator site: page + actions + two-agent network + tests
 2. `voxvow-voice` kit integration
-3. Brand peer site + bridge linking + cross-site checks
+3. Brand peer site (`/brand/`) + bridge linking + cross-site checks
 4. Spec section-6 interoperability checklist (incl. private-context and failure-path demos)
 5. Public HTTPS hosting on GitHub Pages (automatic CORS on public artifacts)
-6. Community: list both sites in the official Agentic Websites directory; publish the voice kit
+6. Community: list the site in the official Agentic Websites directory; publish the voice kit
 
 ## License
 

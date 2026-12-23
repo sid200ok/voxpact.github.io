@@ -15,7 +15,7 @@ OVER="$DEV/sites"
 QUIET="${VOXVOW_QUIET:-0}"
 
 PROD_CREATOR="https://voxvow.github.io"
-PROD_BRAND="https://voxvow-brand.github.io"
+PROD_BRAND="https://voxvow.github.io/brand"
 
 SITES=(creator brand)
 

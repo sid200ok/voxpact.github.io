@@ -86,8 +86,8 @@ Do NOT send X-Frame-Options / frame-ancestors on `bridge/`.
 Main page CSP: trusted-types (`agentify-website`), `connect-src 'self' <router> <peers>`, `frame-src 'self' <peers>`.
 
 Chosen host: **GitHub Pages**, two distinct origins:
-- Creator: org repo `voxpact/voxpact.github.io` → `https://voxpact.github.io/`
-- Brand: user repo `sid200ok/voxpact-brand` (project Pages) → `https://sid200ok.github.io/voxpact-brand/`
+- Creator: org repo `voxvow/voxvow.github.io` → `https://voxvow.github.io/`
+- Brand: user repo `voxvow-brand/voxvow-brand.github.io` (project Pages) → `https://voxvow-brand.github.io/`
 
 Verified host behavior: GitHub Pages serves ALL public content with
 `Access-Control-Allow-Origin: *` by default and provides no way to customize response
@@ -107,7 +107,7 @@ https://github.com/orgs/community/discussions/54257). Consequences:
 - Voice policy v1: STT/TTS (hi-IN, en-IN) fills inputs and opens dialogs; irreversible confirmation is a physical click. Typing fallback everywhere; ARIA live regions.
 - Privacy copy: chat + page data go to the visitor's chosen LLM provider; Chrome speech recognition audio is processed by the browser vendor's speech service.
 - Test plan additions: sly_data non-leakage demo; negative paths (malformed network fixture, composition cycle, over-budget request, denied origin) with visible fail-closed errors; Authorization-absence proof from serve_site request logs.
-- Origins: production `https://voxpact.github.io` (creator) and `https://sid200ok.github.io/voxpact-brand` (brand). Committed sources always carry production origins.
+- Origins: production `https://voxvow.github.io` (creator) and `https://voxvow-brand.github.io` (brand). Committed sources always carry production origins.
 - Dynamic ports: no project process binds a fixed port. The `tools/voxpact` CLI allocates free ports at each start, copies the sites into a gitignored `.dev/` overlay, rewrites peer origins to the local dynamic URLs in the copies, rebuilds networks there, and serves them (creator opened as 127.0.0.1, brand as localhost). This keeps published artifacts stable while local origins change every run.
 
 ## References

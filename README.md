@@ -69,8 +69,8 @@ Use an API key with a low spending limit for local demos.
 
 Two static sites on two distinct origins (required for cross-origin agent loading):
 
-- Creator: `https://voxpact.github.io/`
-- Brand: `https://sid200ok.github.io/voxpact-brand/`
+- Creator: `https://voxvow.github.io/`
+- Brand: `https://voxvow-brand.github.io/`
 
 GitHub Pages serves all public content with `Access-Control-Allow-Origin: *`, which is
 exactly what the spec's public agent artifacts need. Custom response headers are not

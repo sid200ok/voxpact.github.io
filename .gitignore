@@ -9,6 +9,10 @@ vendor/
 # Local runtime state (dev servers, logs, pidfiles, overlays)
 .dev/
 
+# Python virtual environments
+venv/
+.venv/
+
 # Environment & logs
 .env*
 !.env.example

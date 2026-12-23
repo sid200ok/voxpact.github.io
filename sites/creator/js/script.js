@@ -1,4 +1,4 @@
-// VoxPact Creator — Page UI Script
+// VoxVow Creator — Page UI Script
 // Handles availability search, slot selection, booking form, and state display.
 // Imports App.page (same module as site-actions.js) for shared state.
 
@@ -66,7 +66,7 @@ let selectedSlot = null; // { serviceId, date, startTime, endTime, rate }
 
 function init() {
   // Set min date for availability input (use test date if set)
-  const testToday = globalThis.__VOXPACT_TEST_TODAY__;
+  const testToday = globalThis.__VOXVOW_TEST_TODAY__;
   const today = testToday ? new Date(testToday + "T00:00:00") : new Date();
   today.setHours(0, 0, 0, 0);
   const todayStr = today.toISOString().split("T")[0];

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# voxpact — local process manager for the two linked VoxPact sites.
+# voxvow — local process manager for the two linked VoxVow sites.
 # Every server gets a dynamically allocated free port (never a fixed port).
 # Creator is opened as 127.0.0.1 and brand as localhost, because browser
 # cookies ignore ports: different hostnames keep the two sites' keys apart.
@@ -12,7 +12,7 @@ DEV="$ROOT/.dev"
 RUN="$DEV/run"
 LOGS="$DEV/logs"
 OVER="$DEV/sites"
-QUIET="${VOXPACT_QUIET:-0}"
+QUIET="${VOXVOW_QUIET:-0}"
 
 PROD_CREATOR="https://voxvow.github.io"
 PROD_BRAND="https://voxvow-brand.github.io"
@@ -23,7 +23,7 @@ say() { [ "$QUIET" = "1" ] || printf '%s\n' "$*"; }
 err() { printf 'ERROR: %s\n' "$*" >&2; }
 
 browse_host() { case "$1" in creator) printf '127.0.0.1';; brand) printf 'localhost';; esac; }
-network_name() { case "$1" in creator) printf 'voxpact_creator';; brand) printf 'voxpact_brand';; esac; }
+network_name() { case "$1" in creator) printf 'voxvow_creator';; brand) printf 'voxvow_brand';; esac; }
 
 free_port() {
   node -e 'const n=require("net");const s=n.createServer();s.listen(0,"127.0.0.1",()=>{const p=s.address().port;s.close(()=>console.log(p));});'
@@ -173,12 +173,12 @@ cmd_logs() {
   case "$t" in
     creator|brand) tail -n 60 -f "$LOGS/$t.log";;
     all) tail -n 40 -f "$LOGS/creator.log" "$LOGS/brand.log";;
-    *) err "usage: voxpact logs [creator|brand]"; return 1;;
+    *) err "usage: voxvow logs [creator|brand]"; return 1;;
   esac
 }
 
-AUTOSTART_BEGIN="# >>> voxpact autostart >>>"
-AUTOSTART_END="# <<< voxpact autostart <<<"
+AUTOSTART_BEGIN="# >>> voxvow autostart >>>"
+AUTOSTART_END="# <<< voxvow autostart <<<"
 
 cmd_enable() {
   local rc="$HOME/.bashrc"
@@ -189,19 +189,19 @@ cmd_enable() {
     {
       printf '%s\n' "$AUTOSTART_BEGIN"
       printf '%s\n' 'export PATH="$HOME/.local/bin:$PATH"'
-      printf '%s\n' 'if [ -x "$HOME/voxpact/tools/voxpact" ]; then VOXPACT_QUIET=1 "$HOME/voxpact/tools/voxpact" start >/dev/null 2>&1 || true; fi'
+      printf '%s\n' 'if [ -x "$HOME/voxvow/tools/voxvow" ]; then VOXVOW_QUIET=1 "$HOME/voxvow/tools/voxvow" start >/dev/null 2>&1 || true; fi'
       printf '%s\n' "$AUTOSTART_END"
     } >>"$rc"
-    say "autostart enabled (runs 'voxpact start' when a WSL shell opens)"
+    say "autostart enabled (runs 'voxvow start' when a WSL shell opens)"
   fi
   mkdir -p "$HOME/.local/bin"
-  ln -sfn "$ROOT/tools/voxpact" "$HOME/.local/bin/voxpact"
+  ln -sfn "$ROOT/tools/voxvow" "$HOME/.local/bin/voxvow"
 }
 
 cmd_disable() {
   local rc="$HOME/.bashrc"
   if [ -f "$rc" ] && grep -qF "$AUTOSTART_BEGIN" "$rc"; then
-    sed -i "/>>> voxpact autostart >>>/,/<<< voxpact autostart <<</d" "$rc"
+    sed -i "/>>> voxvow autostart >>>/,/<<< voxvow autostart <<</d" "$rc"
     say "autostart disabled"
   else
     say "autostart already disabled"
@@ -210,16 +210,16 @@ cmd_disable() {
 
 cmd_help() {
   cat <<'USAGE'
-voxpact — local process manager (dynamic free ports, two linked sites)
+voxvow — local process manager (dynamic free ports, two linked sites)
 
-  voxpact start            Start all built sites (creator -> 127.0.0.1, brand -> localhost)
-  voxpact stop             Stop all sites
-  voxpact restart          Stop, then start (fresh free ports)
-  voxpact status           Show state, PID and URL of each site
-  voxpact logs [site]      Follow logs (creator | brand | all)
-  voxpact enable           Auto-run 'voxpact start' when a WSL shell opens
-  voxpact disable          Remove the autostart hook
-  voxpact help             This help
+  voxvow start            Start all built sites (creator -> 127.0.0.1, brand -> localhost)
+  voxvow stop             Stop all sites
+  voxvow restart          Stop, then start (fresh free ports)
+  voxvow status           Show state, PID and URL of each site
+  voxvow logs [site]      Follow logs (creator | brand | all)
+  voxvow enable           Auto-run 'voxvow start' when a WSL shell opens
+  voxvow disable          Remove the autostart hook
+  voxvow help             This help
 
 Ports are allocated dynamically at every start; start/restart/status print the URLs.
 Request logs (conformance proof artifacts): .dev/logs/<site>.requests.jsonl

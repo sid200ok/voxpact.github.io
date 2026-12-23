@@ -1,4 +1,4 @@
-# VoxPact
+# VoxVow
 
 **Voice-first, multilingual open agentic web.** Speak in your language; agents discover,
 negotiate and book across websites in your browser, on your own LLM key, only with your consent.
@@ -14,10 +14,10 @@ conforming to the [Worldwide Agentic Web MVP specification](https://github.com/c
 | Path | Purpose |
 |------|---------|
 | `sites/creator/` | Voice-first creator portfolio + booking page. Publishes its agent network as public JSON, runs it in the visitor's browser, exposes page operations as schema-validated site actions. |
-| `sites/brand/` | Peer campaign desk. Discovers and calls the creator's network by URL after explicit visitor consent; the peer network runs locally in the caller's browser. |
-| `packages/voxpact-voice/` | Reusable, dependency-free Web Speech kit (hi-IN / en-IN): STT, TTS, ARIA live regions, typing fallback. Voice proposes; the human confirms irreversible actions. |
-| `tools/voxpact` | Local process manager: dynamic free ports, two linked sites, logs, autostart. |
-| `docs/` | Research, conformance notes, design decisions. |
+| `sites/brand/` | Peer campaign desk (planned). Calls the creator's network by URL after explicit visitor consent; the peer network runs locally in the caller's browser. |
+| `packages/voxvow-voice/` | Reusable, dependency-free Web Speech kit (hi-IN / en-IN): STT, TTS, ARIA live regions, typing fallback. Voice proposes; the human confirms irreversible actions. |
+| `tools/voxvow` | Local process manager: dynamic free ports, two linked sites, logs, autostart. |
+| `requirements.txt` | Optional dev-only tooling note (the app itself has no Python runtime dependency). |
 
 ## Principles
 
@@ -37,30 +37,31 @@ git clone https://github.com/cognizant-ai-labs/agentic-web.git vendor/agentic-we
 
 # 2. Install the dev command
 mkdir -p ~/.local/bin
-ln -sfn "$PWD/tools/voxpact" ~/.local/bin/voxpact
+ln -sfn "$PWD/tools/voxvow" ~/.local/bin/voxvow
 export PATH="$HOME/.local/bin:$PATH"
 
 # 3. Run everything (ports are allocated dynamically — never fixed)
-voxpact start      # starts all built sites, prints their URLs
-voxpact status     # state, PID and URL of each site
-voxpact logs       # follow logs (creator | brand | all); Ctrl+C to exit
-voxpact restart    # stop + start on fresh free ports
-voxpact stop       # stop everything
-voxpact enable     # auto-run on WSL shell startup
-voxpact disable    # remove the autostart hook
+voxvow start      # starts all built sites, prints their URLs
+voxvow status     # state, PID and URL of each site
+voxvow logs       # follow logs (creator | brand | all); Ctrl+C to exit
+voxvow restart    # stop + start on fresh free ports
+voxvow stop       # stop everything
+voxvow enable     # auto-run on WSL shell startup
+voxvow disable    # remove the autostart hook
 ```
 
 The creator site is opened as `127.0.0.1` and the brand site as `localhost`: browser
 cookies ignore ports, so different hostnames keep the two sites' keys separate.
-Committed sources carry production origins; `voxpact start` serves local copies with
+Committed sources carry production origins; `voxvow start` serves local copies with
 the dynamic local origins rewritten and networks rebuilt (state lives in gitignored `.dev/`).
 
 Build and test a site network directly:
 
 ```bash
 node vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs \
-  sites/creator/voxpact_creator.hocon --manifest sites/creator/agent-manifest.json --check
+  sites/creator/voxvow_creator.hocon --manifest sites/creator/agent-manifest.json --check
 node --test "sites/creator/tests/*.test.mjs"
+node --test "packages/voxvow-voice/tests/*.test.mjs"
 ```
 
 Use an API key with a low spending limit for local demos.
@@ -87,7 +88,7 @@ via meta tags where feasible.
 ## Roadmap
 
 1. Creator site: page + actions + two-agent network + tests
-2. `voxpact-voice` kit integration
+2. `voxvow-voice` kit integration
 3. Brand peer site + bridge linking + cross-site checks
 4. Spec section-6 interoperability checklist (incl. private-context and failure-path demos)
 5. Public HTTPS hosting on GitHub Pages (automatic CORS on public artifacts)

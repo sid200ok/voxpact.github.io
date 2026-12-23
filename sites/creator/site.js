@@ -1,4 +1,4 @@
-// VoxPact Creator — Assistant Mount & Dialogs
+// VoxVow Creator — Assistant Mount & Dialogs
 // Boots the nsdeploy runtime, mounts the assistant UI, and provides
 // confirmation dialogs for irreversible actions.
 
@@ -59,7 +59,7 @@ const DIALOGS = {
 /**
  * Greeting shown after visitor sets up their LLM key.
  */
-const GREETING = `Welcome to VoxPact Creator! I can help you explore services, check availability, hold slots, and book sessions. Try asking:<br>
+const GREETING = `Welcome to VoxVow Creator! I can help you explore services, check availability, hold slots, and book sessions. Try asking:<br>
 • "What services do you offer and what are your rates?"<br>
 • "Show me availability for a 60-minute session next Tuesday."<br>
 • "Hold the 2pm Brand Strategy slot for Tuesday."<br>
@@ -103,7 +103,7 @@ class AssistantMount {
       return booted.engine;
     } catch (error) {
       status.textContent = "Assistant unavailable. Page works normally.";
-      console.error("[VoxPact] Assistant boot failed:", error);
+      console.error("[VoxVow] Assistant boot failed:", error);
       return null;
     }
   }
@@ -147,7 +147,7 @@ class AssistantMount {
     // runtime's dialog, which names the partner's origin, and this page's check never runs.
     const own = items.length === 1 && items[0].origin === pageOrigin;
     // Test mode: if action is in DIALOGS and origin matches page, treat as own (for tests)
-    const isTestMode = typeof globalThis !== "undefined" && globalThis.__VOXPACT_TEST__;
+    const isTestMode = typeof globalThis !== "undefined" && globalThis.__VOXVOW_TEST__;
     const testOwn = isTestMode && items[0]?.origin === pageOrigin && Object.hasOwn(AssistantMount.DIALOGS, items[0]?.action);
     if ((own || testOwn) && Object.hasOwn(AssistantMount.DIALOGS, items[0].action)) {
       const content = AssistantMount.dialogContent(items[0]);

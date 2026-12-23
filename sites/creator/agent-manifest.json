@@ -1,11 +1,11 @@
 {
-  "brand": "VoxPact Creator Assistant",
+  "brand": "VoxVow Creator Assistant",
   "networks": [
     {
-      "name": "voxpact_creator",
-      "front_man": "voxpact_creator_assistant",
-      "hocon": "./voxpact_creator.network.json",
-      "description": "Ask about services, rates, availability, hold slots, and book sessions at VoxPact Creator.",
+      "name": "voxvow_creator",
+      "front_man": "voxvow_creator_assistant",
+      "hocon": "./voxvow_creator.network.json",
+      "description": "Ask about services, rates, availability, hold slots, and book sessions at VoxVow Creator.",
       "tags": [
         "agentified-website",
         "voice-first",
@@ -34,8 +34,8 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "voxpact_creator",
-    "front_man": "voxpact_creator_assistant",
+    "network": "voxvow_creator",
+    "front_man": "voxvow_creator_assistant",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
@@ -46,13 +46,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "voxpact_creator",
-        "front_man": "voxpact_creator_assistant",
+        "network": "voxvow_creator",
+        "front_man": "voxvow_creator_assistant",
         "aliases": [
-          "voxpact_creator",
-          "voxpact_creator_assistant"
+          "voxvow_creator",
+          "voxvow_creator_assistant"
         ],
-        "url": "voxpact_creator"
+        "url": "voxvow_creator"
       }
     ],
     "imports": [],

@@ -1,4 +1,4 @@
-// VoxPact Creator — Agentified Site Tests
+// VoxVow Creator — Agentified Site Tests
 // Run: node --test "sites/creator/tests/*.test.mjs"
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -14,7 +14,7 @@ import { ScriptedModel } from "./scripted_model.mjs";
 import { App } from "../js/app.js";
 
 // Site-specific constants
-const NETWORK_NAME = "voxpact_creator";
+const NETWORK_NAME = "voxvow_creator";
 const READ_ACTION = "get_creator_state";
 const WRITE_ACTION = "hold_slot";
 const IRREVERSIBLE_ACTION = "book_slot";
@@ -25,12 +25,12 @@ const CALL_BUDGET = 16000;
 globalThis.document = StubDocument.fromHtml(await readFile(new URL("../index.html", import.meta.url), "utf8"), `${BASE}/`);
 globalThis.location = new URL(`${BASE}/`);
 globalThis.Option = StubOption;
-globalThis.__VOXPACT_TEST__ = true;
+globalThis.__VOXVOW_TEST__ = true;
 const { registerActions } = await import("../site-actions.js");
 const { AssistantMount } = await import("../site.js");
 
 /**
- * Integration checks for VoxPact Creator agentified website.
+ * Integration checks for VoxVow Creator agentified website.
  */
 class CreatorSiteTest {
   static async load() {

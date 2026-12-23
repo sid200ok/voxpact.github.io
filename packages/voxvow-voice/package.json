@@ -1,0 +1,12 @@
+{
+  "name": "voxvow-voice",
+  "version": "0.1.0",
+  "description": "Dependency-free multilingual Web Speech kit: STT/TTS (hi-IN, en-IN), ARIA live regions, typing fallback. Voice proposes; the human confirms irreversible actions.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src"],
+  "scripts": { "test": "node --test tests/" },
+  "engines": { "node": ">=22" },
+  "license": "Apache-2.0"
+}

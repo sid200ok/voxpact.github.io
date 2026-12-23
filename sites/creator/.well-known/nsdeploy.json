@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "voxpact_creator",
-      "front_man": "voxpact_creator_assistant",
+      "network": "voxvow_creator",
+      "front_man": "voxvow_creator_assistant",
       "aliases": [
-        "voxpact_creator",
-        "voxpact_creator_assistant"
+        "voxvow_creator",
+        "voxvow_creator_assistant"
       ],
-      "url": "voxpact_creator"
+      "url": "voxvow_creator"
     }
   ],
   "imports": [],

@@ -1,11 +1,11 @@
-# VoxPact Creator assistant network. Source of truth for voxpact_creator.network.json.
+# VoxVow Creator assistant network. Source of truth for voxvow_creator.network.json.
 #
 # Build and check from this folder:
-#   node ../../vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs voxpact_creator.hocon --manifest agent-manifest.json --check
+#   node ../../vendor/agentic-web/skills/agentify-website/scripts/build_network.mjs voxvow_creator.hocon --manifest agent-manifest.json --check
 
 {
     "metadata": {
-        "description": "Ask about VoxPact Creator's services, rates, availability, hold slots, and book sessions.",
+        "description": "Ask about VoxVow Creator's services, rates, availability, hold slots, and book sessions.",
         "sample_queries": [
             "What services do you offer and what are your rates?",
             "Show me availability for a 60-minute consultation next Tuesday.",
@@ -28,7 +28,7 @@
 
     "commondefs": {
         "replacement_strings": {
-            "site_name": "VoxPact Creator",
+            "site_name": "VoxVow Creator",
 
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.
@@ -64,9 +64,9 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
 
     "tools": [
         {
-            "name": "voxpact_creator_assistant",
+            "name": "voxvow_creator_assistant",
             "function": {
-                "description": "Answers questions about VoxPact Creator's services, rates, policies, checks availability, and delegates booking to the specialist.",
+                "description": "Answers questions about VoxVow Creator's services, rates, policies, checks availability, and delegates booking to the specialist.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -92,7 +92,7 @@ How to work:
         {
             "name": "booking_specialist",
             "function": {
-                "description": "Handles slot holds and bookings for VoxPact Creator. Owns website_hold_slot (write) and website_book_slot (irreversible).",
+                "description": "Handles slot holds and bookings for VoxVow Creator. Owns website_hold_slot (write) and website_book_slot (irreversible).",
                 "parameters": {
                     "type": "object",
                     "properties": {

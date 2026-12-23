@@ -1,4 +1,4 @@
-// VoxPact Creator — Page State & Operations
+// VoxVow Creator — Page State & Operations
 // Exports App.page as a module. Buttons and forms call these methods.
 // The assistant wraps the same methods via site-actions.js.
 
@@ -21,7 +21,7 @@ function createPage() {
 
   const services = CreatorData.SERVICES;
   // Use test date if set (for deterministic tests), otherwise real today
-  const testToday = globalThis.__VOXPACT_TEST_TODAY__;
+  const testToday = globalThis.__VOXVOW_TEST_TODAY__;
   const today = testToday ? new Date(testToday + "T00:00:00") : new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -141,7 +141,7 @@ function createPage() {
           rateDisplay: `₹${s.rate.toLocaleString()}`,
         })),
         pageFacts: {
-          contact: "book@voxpact.example",
+          contact: "book@voxvow.example",
           phone: "+91-98765-43210",
           address: "123 Creator Lane, Bangalore 560001",
           paymentNote: "Payment collected at the session (cash, UPI, card). No online payment.",

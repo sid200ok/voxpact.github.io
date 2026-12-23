@@ -1,4 +1,4 @@
-/* VoxPact Creator — Styles */
+/* VoxVow Creator — Styles */
 /* Design tokens */
 :root {
   /* Colors */
@@ -399,7 +399,7 @@ section { padding: var(--space-12) 0; }
 .assistant-consent .est { font-size: var(--text-xs); color: var(--color-text-muted); }
 .assistant-consent menu { display: flex; justify-content: flex-end; gap: var(--space-2); margin: 0; padding: 0; }
 
-/* Voice UI (added by voxpact-voice) */
+/* Voice UI (added by voxvow-voice) */
 .voice-input { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
 .voice-btn {
   display: inline-flex;

@@ -29,3 +29,11 @@ tmp/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Text/docs: only README.md and requirements.txt are tracked.
+# LICENSE.txt is kept everywhere for third-party Apache-2.0 attribution.
+*.md
+*.txt
+!/README.md
+!/requirements.txt
+!**/LICENSE.txt

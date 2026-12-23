@@ -1,4 +1,4 @@
-// VoxPact Creator — Site Actions Registration
+// VoxVow Creator — Site Actions Registration
 // Registers website_* tools with the agent runtime.
 // Imports App.page from the same URL as index.html to share state.
 

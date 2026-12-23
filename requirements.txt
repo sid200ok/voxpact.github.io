@@ -1,0 +1,4 @@
+# VoxVow is a dependency-free static site (HTML/CSS/JS) + Node.js >= 22 tooling.
+# The application itself has NO Python runtime dependencies.
+# Optional, dev-only tool used for git history maintenance:
+git-filter-repo>=2.38

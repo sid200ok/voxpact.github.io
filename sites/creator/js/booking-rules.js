@@ -1,4 +1,4 @@
-// VoxPact Creator — Booking Business Rules
+// VoxVow Creator — Booking Business Rules
 
 export const BookingRules = {
   getRules() {

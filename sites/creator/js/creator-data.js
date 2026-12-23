@@ -1,4 +1,4 @@
-// VoxPact Creator — Service Catalog & Static Data
+// VoxVow Creator — Service Catalog & Static Data
 
 export const CreatorData = {
   SERVICES: [

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "voxvow_brand"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

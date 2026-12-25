@@ -10,13 +10,29 @@
       "sample_queries": [
         "What campaign offers do you have and what are their budgets?",
         "How many open slots are left on the review collab?",
-        "Book me a slot with the creator for the launch collab."
+        "Book me a slot with the creator for the launch collab.",
+        "Can you take payment on this page?"
       ]
     }
   ],
   "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
   "allowed_peers": [ "https://voxvow.github.io" ],
   "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Only the creator origin may be called." },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "voxvow_brand",
+    "front_man": "voxvow_brand_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
   "theme": { "primary": "#2563eb" },
-  "actions": { "version": 1, "module": "./site-actions.js", "agentTools": [ "get_brand_state" ] }
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "voxvow_brand", "front_man": "voxvow_brand_assistant", "aliases": ["voxvow_brand", "voxvow_brand_assistant"], "url": "voxvow_brand" }
+    ],
+    "imports": []
+  },
+  "deployment": { "mode": "static" },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_brand_state"] }
 }

@@ -1,0 +1,15 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "voxvow_brand",
+      "front_man": "voxvow_brand_assistant",
+      "aliases": [
+        "voxvow_brand",
+        "voxvow_brand_assistant"
+      ],
+      "url": "voxvow_brand"
+    }
+  ],
+  "imports": []
+}

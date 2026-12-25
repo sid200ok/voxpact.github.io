@@ -1,0 +1,22 @@
+{
+  "brand": "VoxVow Brand Assistant",
+  "networks": [
+    {
+      "name": "voxvow_brand",
+      "front_man": "voxvow_brand_assistant",
+      "hocon": "./voxvow_brand.network.json",
+      "description": "Brand campaign desk: list offers and budgets, then connect visitors to the creator to book.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "What campaign offers do you have and what are their budgets?",
+        "How many open slots are left on the review collab?",
+        "Book me a slot with the creator for the launch collab."
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [ "https://voxvow.github.io" ],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Only the creator origin may be called." },
+  "theme": { "primary": "#2563eb" },
+  "actions": { "version": 1, "module": "./site-actions.js", "agentTools": [ "get_brand_state" ] }
+}

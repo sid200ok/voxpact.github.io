@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoxVow Brand — Campaign Desk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="container"><h1>VoxVow Brand</h1><p>Campaign desk. Browse offers; book via the creator.</p></div></header>
+<main class="container">
+  <section><h2>Open campaigns</h2><ul id="campaign-list"></ul></section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask VoxVow Brand</h2>
+    <p>I can list campaign offers and connect you to the creator to book.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose. You confirm anything irreversible.</p>
+    <p id="assistant-status" role="status">Connecting the assistant…</p>
+    <div id="agent-app">
+      <div data-ns-slot="header" class="ns-header"></div>
+      <div data-ns-slot="chat" class="ns-chat"></div>
+      <div data-ns-slot="agents" class="ns-agents"></div>
+      <div data-ns-slot="settings" class="ns-settings"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
